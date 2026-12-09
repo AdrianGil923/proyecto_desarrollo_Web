@@ -1,0 +1,8 @@
+proyectoUII/target/
+proyectoUII/build/
+proyectoUII/dist/
+proyectoUII/nbproject/private/
+proyectoUII/nbproject/
+proyectoUII/build.xml
+*.log
+*.class
