@@ -37,7 +37,7 @@ Las estimaciones son de planificación y dependen de la disponibilidad de un ser
 
 ## Decisiones de migración
 
-- Se seleccionó Jakarta EE 10 / Faces 4 y Eclipse GlassFish 7 para conservar Java 17. La descarga oficial de GlassFish 7 indica que Jakarta EE 10 funciona con JDK 17; GlassFish 8 corresponde a Jakarta EE 11 y exige Java 21+. Esto hace incompatible “la versión más reciente de GlassFish” con el requisito simultáneo de `release 17`; para usar GlassFish 8 habría que elevar también el nivel Java a 21.
+- Se seleccionó Jakarta EE 10 / Faces 4 y Eclipse GlassFish 7.1.1 para conservar Java 17. La descarga oficial indica que GlassFish 7.1.1 fue probado con Java 17; GlassFish 8 corresponde a Jakarta EE 11 y exige Java 21+. Esto hace incompatible GlassFish 8 con el requisito simultáneo de `release 17`; para usar GlassFish 8 habría que elevar también el nivel Java a 21.
 - Las APIs empresariales se marcan `provided`: GlassFish aporta Faces, CDI, Servlet y las demás APIs en ejecución. El controlador PostgreSQL queda como dependencia de runtime dentro del WAR.
 - `LoginJB` y `ConsultaArticulos` usan ámbito request; `Identificado` conserva la sesión y `EdicionArticulo` conserva el borrador de edición mientras se navega por el formulario.
 - La extensión filtra por nombre, marca o tipo y pagina en bloques de cinco. Por el tamaño del catálogo académico, se filtra en memoria después de cargar los artículos activos.
@@ -45,4 +45,4 @@ Las estimaciones son de planificación y dependen de la disponibilidad de un ser
 
 ## Estado de verificación
 
-El comando `mvn -B -ntp clean verify` compiló 15 clases con `javac --release 17`, ejecutó tres pruebas unitarias (sin fallos) para búsqueda y paginación y produjo `target/softwlearn.war`. No se pudo comprobar el despliegue ni reproducir las pantallas porque el entorno de trabajo no dispone de GlassFish ni PostgreSQL configurados. La actividad pide además probar los recorridos de login, alta, modificación, baja lógica y catálogo; esa verificación de integración y visual queda pendiente de ejecutarse con el servidor y la base de datos disponibles.
+El comando `mvn -B -ntp clean verify` compiló 15 clases con `javac --release 17`, ejecutó tres pruebas unitarias (sin fallos) para búsqueda y paginación y produjo `target/softwlearn.war`. Después se instaló GlassFish 7.1.1 y el WAR se desplegó correctamente; la pantalla principal y la vista del catálogo responden HTTP 200. Falta completar la conexión a PostgreSQL: la instancia local escucha en el puerto 5433 y las credenciales históricas no autentican allí, así que no se validaron los datos ni los flujos CRUD. Ajustar la configuración de base de datos y recorrer login, alta, modificación y baja lógica sigue pendiente.

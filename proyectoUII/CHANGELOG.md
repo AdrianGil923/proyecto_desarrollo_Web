@@ -10,3 +10,4 @@
 - Se añadieron pruebas unitarias para criterios de búsqueda, páginas parciales y tamaños inválidos.
 - Se retiró `finalize()` como mecanismo de cierre de JDBC y se sustituyeron constructores numéricos obsoletos por `valueOf`.
 - Se documentó GlassFish 7 como destino para Java 17; GlassFish 8 requiere Java 21+.
+- Se instaló GlassFish 7.1.1 en el entorno local y se desplegó `softwlearn.war`; el puerto HTTP se cambió a 8082 porque Tomcat ya usa 8080.

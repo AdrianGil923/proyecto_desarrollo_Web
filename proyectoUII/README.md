@@ -7,9 +7,9 @@ Aplicación web JSF del Proyecto 2 (2012), migrada a Jakarta EE 10 para compilar
 - JDK 17
 - Apache Maven 3.8+
 - PostgreSQL compatible con el esquema histórico
-- Eclipse GlassFish 7. GlassFish 8 es la rama actual, pero requiere Java 21 o superior; por eso no es compatible con el requisito `release 17` de esta actividad.
+- Eclipse GlassFish 7.1.1. Es la versión 7 más reciente probada con Java 17. GlassFish 8 requiere Java 21 o superior; por eso no es compatible con el requisito `release 17` de esta actividad.
 
-GlassFish 7 y sus requisitos están en [glassfish.org/download_gf7.html](https://glassfish.org/download_gf7.html). La información actual de GlassFish 8 está en [glassfish.org/download](https://glassfish.org/download).
+GlassFish 7.1.1 y sus requisitos están en [glassfish.org/download](https://glassfish.org/download). GlassFish 8 requiere Java 21 o superior.
 
 ## Base de datos local
 
@@ -34,11 +34,13 @@ mvn clean verify
 El WAR se genera en `target/softwlearn.war`. Iniciar GlassFish y desplegarlo:
 
 ```sh
-asadmin start-domain
-asadmin deploy --force=true target/softwlearn.war
+~/opt/glassfish7/bin/asadmin start-domain
+~/opt/glassfish7/bin/asadmin deploy --force=true target/softwlearn.war
 ```
 
-Abrir `http://localhost:8080/softwlearn/`. Para retirarlo: `asadmin undeploy softwlearn`.
+En esta computadora, Tomcat ya ocupa 8080 y GlassFish está configurado en 8082. Abrir `http://localhost:8082/softwlearn/`; la consola de administración está en `http://localhost:4848`. Para detener el servidor: `~/opt/glassfish7/bin/asadmin stop-domain`. Para retirar la aplicación: `~/opt/glassfish7/bin/asadmin undeploy softwlearn`.
+
+GlassFish quedó instalado en `/home/adrian/opt/glassfish7` y el WAR se desplegó correctamente. La pantalla principal responde HTTP 200. El catálogo aún necesita conexión a PostgreSQL: esta máquina escucha en el puerto 5433, mientras el código heredado usa 5432, y las credenciales antiguas de `usrtiendasw` no autentican en la instancia local. Ajusta el puerto/usuario/contraseña de `AccesoDatos.java` a los valores de tu PostgreSQL antes de probar el contenido del catálogo.
 
 ## Recorrido de verificación manual
 
