@@ -1,0 +1,52 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>
+@page { size: A4; margin: 18mm 16mm; @bottom-right { content: "Página " counter(page); color: #667085; font-size: 9pt; } }
+body { font: 10pt/1.45 Arial, sans-serif; color: #202936; }
+h1 { color: #14365d; font-size: 23pt; border-bottom: 2px solid #3b82a0; padding-bottom: 8px; }
+h2 { color: #24536b; font-size: 15pt; margin-top: 20px; }
+p { margin: 6px 0 10px; }
+table { border-collapse: collapse; width: 100%; font-size: 8.2pt; margin: 10px 0 14px; }
+th { background: #14365d; color: white; text-align: left; }
+th, td { border: 1px solid #aab7c4; padding: 5px; vertical-align: top; }
+tr:nth-child(even) td { background: #f0f5f8; }
+code { background: #eef2f5; font-family: monospace; font-size: 9pt; }
+a { color: #145f83; }
+</style></head><body>
+<h1>Informe de diagnóstico y plan de migración</h1>
+<p><strong>Proyecto analizado:</strong> SOFT W-LEARN, aplicación JSF incluida en <code>Proyecto(1).rar</code> <strong>Especificación funcional:</strong> <code>Proy U2.pdf</code> (Instituto Tecnológico de Orizaba, Proyecto 2, semestre agosto–diciembre 2012) <strong>Fecha:</strong> 8 de diciembre de 2026</p>
+<h2>Alcance de la especificación</h2>
+<p>El PDF pide login, mantenimiento de artículos con baja lógica restringido al administrador autenticado y consulta pública del catálogo. También pide plantillas JSF, conexión a base de datos, diagramas de clases y secuencias, imagen del modelo físico y scripts de creación y carga. El archivo RAR contiene una aplicación NetBeans/Ant, sus fuentes Java, Facelets, SQL y diagramas de Visual Paradigm. La actividad actual agrega la migración a Java 17/Jakarta y una funcionalidad nueva.</p>
+<h2>Diagnóstico técnico</h2>
+<table>
+<tr><th>Área</th><th>Hallazgo en el archivo original</th><th>Impacto</th></tr>
+<tr><td>Plataforma Java</td><td>NetBeans/Ant apunta a JDK 1.6, <code>javac.source/target=1.6</code> y Java EE Web 1.6.</td><td>Incompatible con Java 17 y sin compilación reproducible moderna.</td></tr>
+<tr><td>JSF</td><td>Dependencia declarada como JSF 2.0 (<code>libs.jsf20</code>) y referencias a <code>javax.faces.*</code>; el WAR compilado incluido lleva <code>jsf-api.jar</code> y <code>jsf-impl.jar</code> antiguos.</td><td>JSF 2 usa <code>javax.*</code>; debe actualizarse a Jakarta Faces y retirar la implementación del WAR para evitar duplicarla con la del servidor.</td></tr>
+<tr><td>Servlet</td><td>El filtro importa <code>javax.servlet.*</code>; <code>web.xml</code> declara Servlet 3.0 y el servlet de JSF con nombre <code>javax.faces.*</code>.</td><td>No enlaza con el namespace Jakarta ni con Servlet 6.</td></tr>
+<tr><td>Managed Beans</td><td><code>LoginJB</code>, <code>ConsultaArticulos</code>, <code>Identificado</code> y <code>EdicionArticulo</code> usan <code>@ManagedBean</code> y ámbitos <code>javax.faces.bean.*</code>.</td><td>Managed Beans JSF está obsoleto; migrar a CDI y conservar los ámbitos request/session según el estado requerido.</td></tr>
+<tr><td>Descriptores y vistas</td><td><code>web.xml</code> usa esquema Java EE 3.0 y el parámetro <code>javax.faces.PROJECT_STAGE</code>; los XHTML usan URIs Java EE antiguas. No había <code>beans.xml</code> ni <code>faces-config.xml</code> moderno.</td><td>Se deben declarar esquemas Jakarta, habilitar CDI y actualizar Facelets.</td></tr>
+<tr><td>Persistencia</td><td>PostgreSQL JDBC 9.1 está declarado en las bibliotecas NetBeans y el código fija URL, usuario y contraseña.</td><td>Driver obsoleto para la línea moderna; conexión acoplada a valores locales. La migración usa el driver JDBC 4 actual y documenta las credenciales históricas de demostración.</td></tr>
+<tr><td>Código Java</td><td><code>AccesoDatos</code> usa <code>finalize()</code> para cerrar JDBC y constructores <code>new Float/Long/Integer/Double</code>, además de colecciones raw.</td><td><code>finalize()</code> está obsoleto y eliminado progresivamente; los constructores numéricos están marcados para retirada. Las colecciones raw producen advertencias de tipo.</td></tr>
+<tr><td>Construcción</td><td>Artefactos generados <code>build/</code>, <code>dist/</code> y configuración privada de NetBeans acompañan el proyecto.</td><td>No son una construcción portable; el destino se establece mediante Maven WAR.</td></tr>
+</table>
+<h2>Plan priorizado y estimación</h2>
+<table>
+<tr><th>Prioridad</th><th>Trabajo</th><th>Esfuerzo estimado</th></tr>
+<tr><td>1</td><td>Baseline: inventariar fuentes, páginas, base de datos, flujos y diagramas.</td><td>1 h</td></tr>
+<tr><td>2</td><td>Crear Maven WAR con release 17, APIs Jakarta EE provistas por el servidor y driver PostgreSQL moderno.</td><td>1.5 h</td></tr>
+<tr><td>3</td><td>Migrar imports a <code>jakarta.*</code>, beans JSF a CDI y mantener identidad/sesión en login.</td><td>2 h</td></tr>
+<tr><td>4</td><td>Actualizar web.xml, faces-config, beans.xml y URIs de Facelets.</td><td>1 h</td></tr>
+<tr><td>5</td><td>Implementar una extensión: filtro del catálogo y paginación; actualizar la vista.</td><td>2 h</td></tr>
+<tr><td>6</td><td>Compilar, desplegar en GlassFish 7 con PostgreSQL y recorrer los flujos del PDF; corregir hallazgos.</td><td>2–4 h</td></tr>
+<tr><td>7</td><td>Preparar README, changelog, reporte PDF y presentación.</td><td>2 h</td></tr>
+</table>
+<p>Las estimaciones son de planificación y dependen de la disponibilidad de un servidor PostgreSQL con datos. No representan horas efectivamente trabajadas.</p>
+<h2>Decisiones de migración</h2>
+<ul>
+<li>Se seleccionó Jakarta EE 10 / Faces 4 y Eclipse GlassFish 7 para conservar Java 17. La descarga oficial de GlassFish 7 indica que Jakarta EE 10 funciona con JDK 17; GlassFish 8 corresponde a Jakarta EE 11 y exige Java 21+. Esto hace incompatible “la versión más reciente de GlassFish” con el requisito simultáneo de <code>release 17</code>; para usar GlassFish 8 habría que elevar también el nivel Java a 21.</li>
+<li>Las APIs empresariales se marcan <code>provided</code>: GlassFish aporta Faces, CDI, Servlet y las demás APIs en ejecución. El controlador PostgreSQL queda como dependencia de runtime dentro del WAR.</li>
+<li><code>LoginJB</code> y <code>ConsultaArticulos</code> usan ámbito request; <code>Identificado</code> conserva la sesión y <code>EdicionArticulo</code> conserva el borrador de edición mientras se navega por el formulario.</li>
+<li>La extensión filtra por nombre, marca o tipo y pagina en bloques de cinco. Por el tamaño del catálogo académico, se filtra en memoria después de cargar los artículos activos.</li>
+<li>La lógica JDBC/SQL heredada y el formato de contraseña de demostración se conservaron para limitar cambios de comportamiento. Antes de producción se requiere parametrizar secretos, usar consultas preparadas y revisar el almacenamiento de contraseñas.</li>
+</ul>
+<h2>Estado de verificación</h2>
+<p>El comando <code>mvn -B -ntp clean verify</code> compiló 15 clases con <code>javac --release 17</code>, ejecutó tres pruebas unitarias (sin fallos) para búsqueda y paginación y produjo <code>target/softwlearn.war</code>. No se pudo comprobar el despliegue ni reproducir las pantallas porque el entorno de trabajo no dispone de GlassFish ni PostgreSQL configurados. La actividad pide además probar los recorridos de login, alta, modificación, baja lógica y catálogo; esa verificación de integración y visual queda pendiente de ejecutarse con el servidor y la base de datos disponibles.</p>
+</body></html>
