@@ -4,5 +4,6 @@ proyectoUII/dist/
 proyectoUII/nbproject/private/
 proyectoUII/nbproject/
 proyectoUII/build.xml
+proyectoUII/src/conf/
 *.log
 *.class
