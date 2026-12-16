@@ -23,9 +23,15 @@ public final class AccesoDatos {
     private java.sql.Connection oConexion;  // La conexión
     
    public AccesoDatos() throws Exception {
-        sUrl = "jdbc:postgresql://localhost/tiendasw";
-        sUsr = "usrtiendasw";
-        sPwd = "usrtiendasw";
+        sUrl = configuracion("tiendasw.jdbc.url", "TIENDASW_JDBC_URL", "jdbc:postgresql://localhost/tiendasw");
+        sUsr = configuracion("tiendasw.db.user", "TIENDASW_DB_USER", "usrtiendasw");
+        sPwd = configuracion("tiendasw.db.password", "TIENDASW_DB_PASSWORD", "usrtiendasw");
+    }
+
+    private static String configuracion(String propiedad, String variable, String valorPredeterminado) {
+        String valor = System.getProperty(propiedad);
+        if (valor == null || valor.isBlank()) valor = System.getenv(variable);
+        return valor == null || valor.isBlank() ? valorPredeterminado : valor;
     }
 
     /**

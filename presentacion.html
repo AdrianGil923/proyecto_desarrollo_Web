@@ -1,70 +1,7 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><style>
-@page { size: 13.333in 7.5in; margin: 0; }
-* { box-sizing: border-box; }
-body { margin:0; font: 18pt/1.25 Arial,sans-serif; color:#f7fafc; background:#102a43; }
-.slide { width:13.333in; height:7.5in; padding:0.55in 0.9in; page-break-after:always; break-after:page; background:linear-gradient(135deg,#102a43,#1f5268); position:relative; }
-.slide:after { content:"SOFT W-LEARN · Migración Jakarta EE"; position:absolute; bottom:.35in; right:.55in; font-size:10pt; color:#b7ced8; }
-h1 { font-size:30pt; color:#8de0d0; margin:0 0 .45in; border-bottom:2px solid #48a9a6; padding-bottom:.18in; }
-.title h1 { border:0; font-size:42pt; margin-top:1.3in; }
-p { margin:.15in 0; color:#d9e6ed; }
-ul { margin:.1in 0 0; padding-left:.4in; }
-li { margin:.17in 0; color:#f3f7fa; }
-code { font-family:monospace; color:#b3f0e2; }
-a { color:#b3f0e2; }
-</style></head><body>
-<section class="slide">
-<h1>Proyecto original</h1>
-<ul>
-<li>Aplicación JSF construida en 2012 con NetBeans y Ant.</li>
-<li>Funciones: inicio de sesión, catálogo público y mantenimiento de artículos por administradores.</li>
-<li>Datos en PostgreSQL; vistas construidas con Facelets y plantillas.</li>
-<li>Material adicional: scripts SQL, diagramas de diseño y recursos visuales.</li>
-</ul>
-</section>
-<section class="slide">
-<h1>Diagnóstico</h1>
-<ul>
-<li>Java configurado como 1.6 y plataforma Java EE Web 1.6.</li>
-<li>JSF 2.0 y APIs <code>javax.faces</code> / <code>javax.servlet</code>.</li>
-<li>Managed Beans JSF en lugar de CDI.</li>
-<li>Descriptores Servlet 3.0 y URIs Facelets antiguas.</li>
-<li>Driver PostgreSQL 9.1 y cierre de JDBC mediante <code>finalize()</code>.</li>
-</ul>
-</section>
-<section class="slide">
-<h1>Decisión de plataforma</h1>
-<ul>
-<li>Java 17 + Jakarta EE 10 + GlassFish 7.</li>
-<li>APIs del servidor con alcance <code>provided</code>; PostgreSQL como dependencia de runtime.</li>
-<li>La rama actual GlassFish 8 requiere Java 21 o posterior.</li>
-<li>Para usar GlassFish 8 se tendría que actualizar el requisito Java a 21.</li>
-</ul>
-</section>
-<section class="slide">
-<h1>Cambios realizados</h1>
-<ul>
-<li>Maven WAR compilado con <code>release 17</code>.</li>
-<li>Imports, descriptores y vistas actualizados a Jakarta.</li>
-<li>Beans convertidos a CDI con ámbitos request y session.</li>
-<li>Catálogo con filtro por nombre, marca o categoría y páginas de cinco registros.</li>
-<li>Informe de diagnóstico, README y changelog incluidos.</li>
-</ul>
-</section>
-<section class="slide">
-<h1>Verificación y siguientes pasos</h1>
-<ul>
-<li>Compilación comprobada: Maven produjo <code>target/softwlearn.war</code>.</li>
-<li>Falta desplegar con GlassFish 7 y conectar PostgreSQL.</li>
-<li>Recorrer login, catálogo, alta, modificación, baja lógica y cierre de sesión.</li>
-<li>Revisar credenciales y consultas SQL antes de cualquier despliegue productivo.</li>
-</ul>
-</section>
-<section class="slide">
-<h1>Referencias</h1>
-<ul>
-<li>Enunciado adjunto: <code>Proy U2.pdf</code>.</li>
-<li>Código y recursos adjuntos: <code>Proyecto(1).rar</code>.</li>
-<li>Descargas oficiales: https://glassfish.org/download_gf7.html y https://glassfish.org/download.</li>
-</ul>
-</section>
-</body></html>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>html,body{margin:0;background:#102a43;font:18pt/1.25 Arial,sans-serif;color:#f7fafc}.slide{width:1280px;height:720px;margin:0 auto 20px;padding:55px 86px;box-sizing:border-box;background:linear-gradient(135deg,#102a43,#1f5268);position:relative;page-break-after:always}.slide:after{content:"SOFT W-LEARN · Migración Jakarta EE";position:absolute;bottom:25px;right:38px;font-size:10pt;color:#b7ced8}h1{font-size:30pt;color:#8de0d0;margin:0 0 35px;border-bottom:2px solid #48a9a6;padding-bottom:15px}p{margin:12px 0;color:#d9e6ed}ul{margin:10px 0 0;padding-left:40px}li{margin:12px 0;color:#f3f7fa}</style></head><body><section class="slide"><h1>Proyecto original</h1><ul><li>Aplicación JSF construida en 2012 con NetBeans y Ant.</li><li>Funciones: inicio de sesión, catálogo público y mantenimiento de artículos por administradores.</li><li>Datos en PostgreSQL; vistas construidas con Facelets y plantillas.</li><li>Material adicional: scripts SQL, diagramas de diseño y recursos visuales.</li></ul></section>
+<section class="slide"><h1>Diagnóstico</h1><ul><li>Java configurado como 1.6 y plataforma Java EE Web 1.6.</li><li>JSF 2.0 y APIs `javax.faces` / `javax.servlet`.</li><li>Managed Beans JSF en lugar de CDI.</li><li>Descriptores Servlet 3.0 y URIs Facelets antiguas.</li><li>Driver PostgreSQL 9.1 y cierre de JDBC mediante `finalize()`.</li></ul></section>
+<section class="slide"><h1>Decisión de plataforma</h1><ul><li>Java 17 + Jakarta EE 10 + GlassFish 7.</li><li>APIs del servidor con alcance `provided`; PostgreSQL como dependencia de runtime.</li><li>La rama actual GlassFish 8 requiere Java 21 o posterior.</li><li>Para usar GlassFish 8 se tendría que actualizar el requisito Java a 21.</li></ul></section>
+<section class="slide"><h1>Cambios realizados</h1><ul><li>Maven WAR compilado con `release 17`.</li><li>Imports, descriptores y vistas actualizados a Jakarta.</li><li>Beans convertidos a CDI con ámbitos request y session.</li><li>Catálogo con filtro por nombre, marca o categoría y páginas de cinco registros.</li><li>Informe de diagnóstico, README y changelog incluidos.</li></ul></section>
+<section class="slide"><h1>Verificación</h1><ul><li>`mvn clean verify`: 3 pruebas unitarias correctas y WAR para Java 17.</li><li>Despliegue probado en GlassFish 7.1.1.</li><li>Login admin/cliente, catálogo, alta, modificación y baja lógica comprobados.</li><li>Flujos probados con una base PostgreSQL demo aislada; se retiraron los registros temporales.</li><li>La instancia PostgreSQL preexistente quedó intacta.</li></ul></section>
+<section class="slide"><h1>Referencias</h1><ul><li>Enunciado adjunto: `Proy U2.pdf`.</li><li>Código y recursos adjuntos: `Proyecto(1).rar`.</li><li>Descargas oficiales: https://glassfish.org/download_gf7.html y https://glassfish.org/download.</li></ul></section>
+<section class="slide"><h1>Referencias</h1><ul><li>Enunciado adjunto: `Proy U2.pdf`.</li><li>Código y recursos adjuntos: `Proyecto(1).rar`.</li><li>Descargas oficiales: https://glassfish.org/download_gf7.html y https://glassfish.org/download.</li></ul></section></body></html>

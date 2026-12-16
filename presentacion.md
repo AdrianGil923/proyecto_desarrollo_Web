@@ -42,12 +42,13 @@
 
 ---
 
-# Verificación y siguientes pasos
+# Verificación
 
-- Compilación comprobada: Maven produjo `target/softwlearn.war`.
-- Falta desplegar con GlassFish 7 y conectar PostgreSQL.
-- Recorrer login, catálogo, alta, modificación, baja lógica y cierre de sesión.
-- Revisar credenciales y consultas SQL antes de cualquier despliegue productivo.
+- `mvn clean verify`: 3 pruebas unitarias correctas y WAR para Java 17.
+- Despliegue probado en GlassFish 7.1.1.
+- Login admin/cliente, catálogo, alta, modificación y baja lógica comprobados.
+- Flujos probados con una base PostgreSQL demo aislada; se retiraron los registros temporales.
+- La instancia PostgreSQL preexistente quedó intacta.
 
 ---
 
