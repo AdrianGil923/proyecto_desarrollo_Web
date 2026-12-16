@@ -49,7 +49,15 @@ cd proyectoUII
 mvn clean verify
 ```
 
-Maven compila con `release 17`, ejecuta las pruebas unitarias de búsqueda y paginación, y genera `target/softwlearn.war`. Las pruebas de integración web se verificaron manualmente contra GlassFish y la base demo; no hay una suite de integración automatizada dentro del repositorio todavía.
+Maven compila con `release 17`, ejecuta las pruebas unitarias de búsqueda y paginación, y genera `target/softwlearn.war`. Se incluyen dos pruebas HTTP de integración para comprobar la página inicial y el catálogo de una aplicación desplegada. Sin URL configurada, esas dos pruebas quedan omitidas para permitir compilar sin GlassFish.
+
+Con GlassFish y PostgreSQL activos y la aplicación desplegada, ejecuta desde `proyectoUII/`:
+
+```sh
+mvn verify -Dintegration.baseUrl=http://localhost:8082/softwlearn
+```
+
+La prueba consulta la instancia indicada y no modifica datos. Si usas otro host o puerto, cambia el valor de `integration.baseUrl`.
 
 ## 3. Desplegar en GlassFish
 
