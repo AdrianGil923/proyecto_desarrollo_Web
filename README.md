@@ -42,9 +42,10 @@ La instancia demo escucha solo en loopback. Para detenerla: `/usr/lib/postgresql
 
 ## 2. Compilar y probar
 
-Desde la carpeta `proyectoUII/`:
+Desde la raíz del repositorio:
 
 ```sh
+cd proyectoUII
 mvn clean verify
 ```
 
@@ -52,15 +53,20 @@ Maven compila con `release 17`, ejecuta las pruebas unitarias de búsqueda y pag
 
 ## 3. Desplegar en GlassFish
 
-Antes de iniciar GlassFish, configura la conexión que heredará el servidor. Para la base demo de esta computadora:
+Desde la raíz del repositorio, inicia PostgreSQL demo si todavía no está activo. Configura la conexión antes de iniciar GlassFish para que el servidor herede estas variables:
 
 ```sh
+/usr/lib/postgresql/16/bin/pg_ctl -D "$HOME/opt/postgres-demo/data" \
+  -l "$HOME/opt/postgres-demo/postgres.log" \
+  -o "-p 5434 -h 127.0.0.1 -c unix_socket_directories=/tmp" start
 export TIENDASW_JDBC_URL=jdbc:postgresql://localhost:5434/tiendasw
 export TIENDASW_DB_USER=usrtiendasw
 export TIENDASW_DB_PASSWORD=usrtiendasw
 ~/opt/glassfish7/bin/asadmin start-domain
 ~/opt/glassfish7/bin/asadmin deploy --force=true proyectoUII/target/softwlearn.war
 ```
+
+Si PostgreSQL ya responde en el puerto 5434, omite `pg_ctl ... start`. Si `start-domain` informa que el puerto 4848 ya está ocupado, el dominio ya está iniciado; omite ese comando. En ese caso, si acabas de configurar las variables, reinicia el dominio para que las lea (`asadmin stop-domain` y después `asadmin start-domain`). Si ejecutas los comandos desde `proyectoUII/`, la ruta del WAR es `target/softwlearn.war`.
 
 En esta computadora, Tomcat ya ocupa el puerto 8080 y GlassFish está configurado en 8082. Abre [http://localhost:8082/softwlearn/](http://localhost:8082/softwlearn/). La consola administrativa está en [http://localhost:4848](http://localhost:4848).
 
