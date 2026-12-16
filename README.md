@@ -90,7 +90,7 @@ Los artículos temporales utilizados al verificar las operaciones administrativa
 └── README.md
 ```
 
-La rama principal es `master`; el repositorio tiene ramas locales para los hitos de diagnóstico, migración, funcionalidad y documentación. El historial de Git registra los cambios en commits incrementales.
+La rama principal es `main`; el repositorio tiene ramas locales para los hitos de diagnóstico, migración, funcionalidad y documentación. El historial de Git registra los cambios en commits incrementales.
 
 ## Entregables
 
