@@ -7,3 +7,4 @@ proyectoUII/build.xml
 proyectoUII/src/conf/
 *.log
 *.class
+.DS_Store
